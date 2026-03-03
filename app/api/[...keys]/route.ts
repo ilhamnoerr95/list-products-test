@@ -2,9 +2,12 @@ import { NextRequest, NextResponse } from "next/server";
 import { HEADERS } from "@/utils/header";
 import { cookies } from "next/headers";
 
+// real data api
 const BE_URL: any = {
   v1: process.env.NEXT_PUBLIC_API_LINK_BE,
   mocking: "www.tester.com",
+  pokemon: process.env.NEXT_PUBLIC_POKEMON_API,
+  dummy: process.env.NEXT_PUBLIC_API_DUMMY,
 };
 
 export async function GET(req: NextRequest, { params }: { params: Promise<{ keys?: string[] }> }) {
@@ -56,13 +59,15 @@ export async function DELETE(
     const cookie = await cookies();
     const token = cookie.get("token")?.value;
     const auth = req.headers.get("auth");
+    const link = req.headers.get("link") as string;
 
     const { keys } = (await params) ?? [];
     const pathParams = "/" + keys?.join("/");
     const query = req.nextUrl.searchParams.toString();
     const pathWQuery = query ? `${pathParams}?${query}` : pathParams;
 
-    const url = `${process.env.NEXT_PUBLIC_API_LINK_BE}${pathWQuery}`;
+    const url = `${BE_URL?.[link]}${pathWQuery}`;
+
     const options = {
       method: "DELETE",
       headers: {
@@ -97,13 +102,15 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ key
     const cookie = await cookies();
     const token = cookie.get("token")?.value;
     const auth = req.headers.get("auth");
+    const link = req.headers.get("link") as string;
 
     const { keys } = (await params) ?? [];
     const pathParams = "/" + keys?.join("/");
     const query = req.nextUrl.searchParams.toString();
     const pathWQuery = query ? `${pathParams}?${query}` : pathParams;
 
-    const url = `${process.env.NEXT_PUBLIC_API_LINK_BE}${pathWQuery}`;
+    const url = `${BE_URL?.[link]}${pathWQuery}`;
+
     const options = {
       method: "POST",
       headers: {
@@ -144,13 +151,15 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ keys
     const cookie = await cookies();
     const token = cookie.get("token")?.value;
     const auth = req.headers.get("auth");
+    const link = req.headers.get("link") as string;
 
     const { keys } = (await params) ?? [];
     const pathParams = "/" + keys?.join("/");
     const query = req.nextUrl.searchParams.toString();
     const pathWQuery = query ? `${pathParams}?${query}` : pathParams;
 
-    const url = `${process.env.NEXT_PUBLIC_API_LINK_BE}${pathWQuery}`;
+    const url = `${BE_URL?.[link]}${pathWQuery}`;
+
     const options = {
       method: "PUT",
       headers: {
